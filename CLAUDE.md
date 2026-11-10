@@ -65,3 +65,10 @@ docker logs geop-api-1 --tail 30  # debug
 ## Domínios implementados
 
 auth, dashboard, occurrences, users, registries, modules, procedures, notifications, timeline, settings, platform, health, contracts, commercial
+
+
+## Aviso de infra: revisão geral da VPS pendente (2026-11-10)
+
+Este projeto (stack `registro`) roda na VPS compartilhada (`95.111.250.4`). Está **pendente** uma revisão geral do servidor e o endurecimento dos containers (processos não-root,
+usuário de deploy dedicado). Nada foi aplicado ainda e **não deve ser aplicado às cegas**: volumes e secrets do Swarm com dono root podem quebrar serviços. Antes de mudar
+`user:`/`USER` ou permissões deste projeto, ler `~/dev/solid/docs/seguranca/REVISAO-SERVIDOR-VPS-2026-11-10.md` e combinar a janela.
