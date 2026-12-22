@@ -52,7 +52,10 @@ def _get_client():
         endpoint_url=settings.s3_endpoint_url,
         aws_access_key_id=settings.s3_access_key,
         aws_secret_access_key=settings.s3_secret_key,
-        config=BotoConfig(signature_version="s3v4"),
+        # addressing_style=path: a Contabo Object Storage não resolve o bucket
+        # via subdomínio (virtual-hosted-style, o padrão do boto3) — precisa
+        # do formato endpoint/bucket/key.
+        config=BotoConfig(signature_version="s3v4", s3={"addressing_style": "path"}),
         region_name="us-east-1",
     )
 

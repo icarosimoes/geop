@@ -129,10 +129,15 @@ services:
       ERPSOLID_SSO_SHARED_SECRET_FILE: /run/secrets/erpsolid_sso_shared_secret
       REGISTRO_WEB_URL: https://${REGISTRO_WEB_HOST}
       REDIS_URL: redis://redis:6379/0
-      S3_ENDPOINT_URL: http://minio:9000
-      S3_ACCESS_KEY_FILE: /run/secrets/registro_s3_access_key
-      S3_SECRET_KEY_FILE: /run/secrets/registro_s3_secret_key
-      S3_BUCKET: registro-attachments
+      # Object Storage da Contabo (bucket dedicado `registro`) — credencial própria
+      # da app, desacoplada da credencial de root do MinIO local (que ficava nos
+      # secrets registro_s3_access_key/_secret_key, reaproveitados abaixo só pelo
+      # MinIO/backup-minio enquanto ainda rodam). Ver INF-MINIO-S3-CONTABO no
+      # backlog-infra.md do repo solid.
+      S3_ENDPOINT_URL: https://usc1.contabostorage.com
+      S3_ACCESS_KEY_FILE: /run/secrets/registro_contabo_access_key
+      S3_SECRET_KEY_FILE: /run/secrets/registro_contabo_secret_key
+      S3_BUCKET: registro
       S3_PUBLIC_URL: https://${REGISTRO_WEB_HOST}
       GOOGLE_OAUTH_CLIENT_ID: ${GOOGLE_OAUTH_CLIENT_ID:-}
       GOOGLE_OAUTH_CLIENT_SECRET_FILE: /run/secrets/google_oauth_client_secret_v2
@@ -142,8 +147,8 @@ services:
       - registro_jwt_secret
       - erpsolid_integration_key
       - erpsolid_sso_shared_secret
-      - registro_s3_access_key
-      - registro_s3_secret_key
+      - registro_contabo_access_key
+      - registro_contabo_secret_key
       - google_oauth_client_secret_v2
     networks:
       - registro-internal
@@ -304,6 +309,10 @@ secrets:
   registro_s3_access_key:
     external: true
   registro_s3_secret_key:
+    external: true
+  registro_contabo_access_key:
+    external: true
+  registro_contabo_secret_key:
     external: true
   google_oauth_client_secret_v2:
     external: true
